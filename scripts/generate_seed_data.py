@@ -223,6 +223,28 @@ def generate_application_events(applications):
 
     return pd.DataFrame(rows)
 
+def generate_candidate_skills(candidates, skills):
+    rows = []
+
+    for _, candidate in candidates.iterrows():
+        n_skills = random.randint(2, 8)
+
+        selected_skills = skills.sample(n_skills)
+
+        for _, skill in selected_skills.iterrows():
+            rows.append({
+                "candidate_id": int(candidate["candidate_id"]),
+                "skill_id": int(skill["skill_id"]),
+                "proficiency_level": random.choice(
+                    ["Beginner", "Intermediate", "Advanced", "Expert"]
+                ),
+                "years_experience": round(
+                    max(0.5, random.gauss(3, 2)),
+                    1
+                ),
+            })
+
+    return pd.DataFrame(rows)
 
 def save_csv(df, name):
     path = OUTPUT_DIR / f"{name}.csv"
@@ -236,6 +258,7 @@ def main():
     skills = generate_skills()
     jobs = generate_jobs(companies)
     job_skills = generate_job_skills(jobs, skills)
+    candidate_skills = generate_candidate_skills(candidates, skills)
     applications = generate_applications(jobs, candidates)
     application_events = generate_application_events(applications)
 
@@ -244,6 +267,7 @@ def main():
     save_csv(skills, "skills")
     save_csv(jobs, "jobs")
     save_csv(job_skills, "job_skills")
+    save_csv(candidate_skills, "candidate_skills")
     save_csv(applications, "applications")
     save_csv(application_events, "application_events")
 

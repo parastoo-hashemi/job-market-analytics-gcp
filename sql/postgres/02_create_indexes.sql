@@ -14,3 +14,6 @@ CREATE INDEX idx_applications_applied_at ON applications(applied_at);
 CREATE INDEX idx_application_events_application_id ON application_events(application_id);
 CREATE INDEX idx_application_events_type ON application_events(event_type);
 CREATE INDEX idx_application_events_timestamp ON application_events(event_timestamp);
+
+CREATE INDEX idx_candidate_skills_candidate_id ON candidate_skills(candidate_id);
+CREATE INDEX idx_candidate_skills_skill_id ON candidate_skills(skill_id);

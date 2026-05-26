@@ -70,3 +70,11 @@ CREATE TABLE application_events (
     event_timestamp TIMESTAMP NOT NULL,
     event_notes TEXT
 );
+
+CREATE TABLE candidate_skills (
+    candidate_id INT NOT NULL REFERENCES candidates(candidate_id),
+    skill_id INT NOT NULL REFERENCES skills(skill_id),
+    proficiency_level TEXT NOT NULL,
+    years_experience NUMERIC(4,1),
+    PRIMARY KEY (candidate_id, skill_id)
+);

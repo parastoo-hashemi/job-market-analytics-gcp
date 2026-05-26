@@ -14,6 +14,7 @@ TABLES = [
     "skills",
     "jobs",
     "job_skills",
+    "candidate_skills",
     "applications",
     "application_events",
 ]
@@ -43,8 +44,18 @@ def load_table(cursor, table_name):
 def main():
     with connect() as conn:
         with conn.cursor() as cursor:
-            cursor.execute("TRUNCATE application_events, applications, job_skills, skills, jobs, candidates, companies RESTART IDENTITY CASCADE;")
-
+            cursor.execute("""
+            TRUNCATE
+                application_events,
+                applications,
+                candidate_skills,
+                job_skills,
+                skills,
+                jobs,
+                candidates,
+                companies
+            RESTART IDENTITY CASCADE;
+            """)
             for table in TABLES:
                 load_table(cursor, table)
 
