@@ -110,4 +110,13 @@ Business-ready analytical models and KPIs.
 
 ## Repository Structure
 
-text job-market-analytics-gcp/ ├── data/ ├── diagrams/ ├── docs/ ├── scripts/ ├── sql/ ├── dataform/ └── screenshots/ 
+```text
+job-market-analytics-gcp/
+├── data/
+├── diagrams/
+├── docs/
+├── scripts/
+├── sql/
+├── dataform/
+└── screenshots/
+```
