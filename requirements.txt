@@ -1,0 +1,5 @@
+pandas==2.2.3
+numpy==2.1.3
+psycopg2-binary==2.9.10
+faker==33.1.0
+python-dotenv==1.0.1
