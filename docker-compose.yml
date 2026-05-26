@@ -8,6 +8,14 @@ services:
       POSTGRES_PASSWORD: job_password
     ports:
       - "5433:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_replication_slots=10"
+      - "-c"
+      - "max_wal_senders=10"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
